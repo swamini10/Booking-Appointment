@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Teacher</title>
+</head>
+<body>
+    <h1>Add Teacher</h1>
+    <form th:action="@{/admin/add-teacher}" method="post">
+        <label>Username: <input type="text" name="username" required></label><br>
+        <label>Password: <input type="password" name="password" required></label><br>
+        <label>Email: <input type="email" name="email" required></label><br>
+        <label>Name: <input type="text" th:field="*{name}" required></label><br>
+        <label>Department: <input type="text" th:field="*{department}"></label><br>
+        <label>Subject: <input type="text" th:field="*{subject}"></label><br>
+        <label>Bio: <textarea th:field="*{bio}"></textarea></label><br>
+        <button type="submit">Add Teacher</button>
+    </form>
+</body>
+</html>

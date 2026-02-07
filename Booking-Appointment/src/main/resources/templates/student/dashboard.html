@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+    <h1>Student Dashboard</h1>
+    <h2>Available Teachers</h2>
+    <ul>
+        <li th:each="teacher : ${teachers}">
+            <span th:text="${teacher.name} + ' - ' + ${teacher.subject}"></span>
+            <a th:href="@{/student/book/{teacherId}(teacherId=${teacher.user.id})}">Book Appointment</a>
+            <a th:href="@{/student/send-message/{receiverId}(receiverId=${teacher.user.id})}">Send Message</a>
+        </li>
+    </ul>
+</body>
+</html>

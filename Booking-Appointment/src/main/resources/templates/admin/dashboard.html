@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <h2>Pending Approvals</h2>
+    <ul>
+        <li th:each="user : ${pendingUsers}">
+            <span th:text="${user.username}"></span>
+            <form th:action="@{/admin/approve/{userId}(userId=${user.id})}" method="post">
+                <button type="submit">Approve</button>
+            </form>
+        </li>
+    </ul>
+    <h2>Teachers</h2>
+    <ul>
+        <li th:each="teacher : ${teachers}">
+            <span th:text="${teacher.name}"></span>
+            <a th:href="@{/admin/edit-teacher/{id}(id=${teacher.user.id})}">Edit</a>
+            <form th:action="@{/admin/delete-teacher/{id}(id=${teacher.user.id})}" method="post" style="display:inline;">
+                <button type="submit" onclick="return confirm('Are you sure?')">Delete</button>
+            </form>
+        </li>
+    </ul>
+    <h2>Appointments</h2>
+    <ul>
+        <li th:each="appointment : ${appointments}">
+            <span th:text="${appointment.student.name} + ' with ' + ${appointment.teacher.name} + ' - ' + ${appointment.status}"></span>
+            <form th:if="${appointment.status.name() == 'pending'}" th:action="@{/admin/approve-appointment/{id}(id=${appointment.id})}" method="post" style="display:inline;">
+                <button type="submit">Approve</button>
+            </form>
+            <form th:action="@{/admin/cancel-appointment/{id}(id=${appointment.id})}" method="post" style="display:inline;">
+                <button type="submit">Cancel</button>
+            </form>
+        </li>
+    </ul>
+    <h2>Messages</h2>
+    <ul>
+        <li th:each="message : ${messages}" th:text="${message.sender.username} + ': ' + ${message.message}"></li>
+    </ul>
+    <a href="/admin/add-teacher">Add Teacher</a>
+    <a href="/admin/schedule-appointment">Schedule Appointment</a>
+</body>
+</html>

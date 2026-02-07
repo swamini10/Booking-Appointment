@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Appointment</title>
+</head>
+<body>
+    <h1>Book Appointment with <span th:text="${teacher.name}"></span></h1>
+    <form th:action="@{/student/book/{teacherId}(teacherId=${teacher.user.id})}" method="post">
+        <label>Date Time: <input type="datetime-local" th:field="*{appointmentDate}" required></label><br>
+        <label>Purpose: <textarea th:field="*{purpose}"></textarea></label><br>
+        <button type="submit">Book</button>
+    </form>
+</body>
+</html>

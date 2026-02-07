@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Schedule Appointment</title>
+</head>
+<body>
+    <h1>Schedule Appointment</h1>
+    <form th:action="@{/admin/schedule-appointment}" method="post">
+        <label>Teacher:
+            <select name="teacherId" required>
+                <option th:each="teacher : ${teachers}" th:value="${teacher.user.id}" th:text="${teacher.name}"></option>
+            </select>
+        </label><br>
+        <label>Student:
+            <select name="studentId" required>
+                <option th:each="student : ${students}" th:value="${student.user.id}" th:text="${student.name}"></option>
+            </select>
+        </label><br>
+        <label>Date & Time: <input type="datetime-local" th:field="*{appointmentDate}" required></label><br>
+        <label>Purpose: <textarea th:field="*{purpose}"></textarea></label><br>
+        <button type="submit">Schedule Appointment</button>
+    </form>
+    <a href="/admin/dashboard">Back to Dashboard</a>
+</body>
+</html>
